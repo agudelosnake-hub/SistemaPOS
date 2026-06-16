@@ -1,0 +1,207 @@
+﻿<Window x:Class="SistemaPOS.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema POS - Iniciar Sesión" 
+        Height="650" Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F4F6F9">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Border Background="#F4F6F9" CornerRadius="20" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="180"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header con Gradiente -->
+                <Border Grid.Row="0" CornerRadius="20,20,0,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#007ACC" Offset="0"/>
+                            <GradientStop Color="#0056B3" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <!-- Icono/App Logo -->
+                        <Border Background="White" 
+                                Width="80" Height="80" 
+                                CornerRadius="40" 
+                                Margin="0,0,0,15"
+                                HorizontalAlignment="Center">
+                            <TextBlock Text="🛒" 
+                                       FontSize="40" 
+                                       HorizontalAlignment="Center" 
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <TextBlock Text="Sistema POS" 
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,5"/>
+
+                        <TextBlock Text="Tienda de Accesorios" 
+                                   FontSize="14"
+                                   Foreground="#E0E0E0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Formulario -->
+                <Grid Grid.Row="1" Margin="40,30,40,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Campo Usuario -->
+                    <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                        <TextBlock Text="Usuario" 
+                                   FontSize="13" 
+                                   FontWeight="Bold" 
+                                   Foreground="#495057"
+                                   Margin="0,0,0,5"/>
+                        <Border Background="White" 
+                                CornerRadius="10" 
+                                BorderBrush="#DEE2E6" 
+                                BorderThickness="2"
+                                Height="50">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="👤" 
+                                           FontSize="20" 
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"
+                                           Foreground="#007ACC"/>
+
+                                <TextBox Grid.Column="1" 
+                                         x:Name="txtUsuario" 
+                                         FontSize="14" 
+                                         BorderThickness="0"
+                                         Padding="10,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="Transparent"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Campo Contraseña -->
+                    <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                        <TextBlock Text="Contraseña" 
+                                   FontSize="13" 
+                                   FontWeight="Bold" 
+                                   Foreground="#495057"
+                                   Margin="0,0,0,5"/>
+                        <Border Background="White" 
+                                CornerRadius="10" 
+                                BorderBrush="#DEE2E6" 
+                                BorderThickness="2"
+                                Height="50">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="🔒" 
+                                           FontSize="20" 
+                                           HorizontalAlignment="Center" 
+                                           VerticalAlignment="Center"
+                                           Foreground="#007ACC"/>
+
+                                <PasswordBox Grid.Column="1" 
+                                             x:Name="txtPassword" 
+                                             FontSize="14" 
+                                             BorderThickness="0"
+                                             Padding="10,0"
+                                             VerticalContentAlignment="Center"
+                                             Background="Transparent"
+                                             KeyDown="TxtPassword_KeyDown"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Botón Iniciar Sesión -->
+                    <Button Grid.Row="2" 
+                            Content="Iniciar Sesión"
+                            Height="50"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="BtnIniciarSesion_Click"
+                            IsDefault="True"
+                            Margin="0,0,0,15">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#007ACC" 
+                                        CornerRadius="10"
+                                        Padding="0">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#0056B3"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Background" Value="#004494"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Recordar contraseña / Olvidé contraseña -->
+                    <Grid Grid.Row="3" Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox Grid.Column="0" Content="Recordarme" 
+                                  FontSize="12" Foreground="#6C757D"
+                                  VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="1" Text="¿Olvidaste tu contraseña?" 
+                                   FontSize="12" Foreground="#007ACC"
+                                   VerticalAlignment="Center"
+                                   Cursor="Hand"
+                                   MouseDown="TxtOlvideContrasena_MouseDown"/>
+                    </Grid>
+                </Grid>
+
+                <!-- Footer con Créditos -->
+                <Border Grid.Row="2" 
+                        Background="White" 
+                        CornerRadius="0,0,20,20" 
+                        Padding="20"
+                        Margin="0,20,0,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="© 2026 AgudeloTech" 
+                                   FontSize="13" 
+                                   FontWeight="Bold"
+                                   Foreground="#007ACC"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Todos los derechos reservados" 
+                                   FontSize="10" 
+                                   Foreground="#6C757D"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </ScrollViewer>
+</Window>

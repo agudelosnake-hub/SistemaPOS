@@ -1,0 +1,116 @@
+﻿<Window x:Class="SistemaPOS.InventarioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Inventario Unificado" 
+        Height="700" Width="1300"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra Superior -->
+        <Border Grid.Row="0" Background="#17A2B8" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="📦 Inventario Unificado (Accesorios + Celulares)" 
+                           FontSize="24" FontWeight="Bold" Foreground="White" 
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="➕ Nuevo Accesorio" 
+                            Width="150" Height="35" 
+                            Background="#28A745" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnNuevoAccesorio_Click"
+                            Margin="0,0,10,0"/>
+                    <Button Content="📱 Nuevo Celular" 
+                            Width="130" Height="35" 
+                            Background="#E91E63" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnNuevoCelular_Click"
+                            Margin="0,0,10,0"/>
+                    <Button Content="↩️ Volver al Menú" 
+                            Width="130" Height="35" 
+                            Background="#6C757D" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnVolver_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Filtros -->
+        <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="Filtrar por tipo:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+                    <ComboBox x:Name="cmbFiltroTipo" Width="150" Height="30" 
+                              SelectionChanged="CmbFiltroTipo_SelectionChanged">
+                        <ComboBoxItem Content="Todos" IsSelected="True"/>
+                        <ComboBoxItem Content="Accesorios"/>
+                        <ComboBoxItem Content="Celulares"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="Total de productos:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+                    <TextBlock x:Name="txtTotalProductos" Text="0" FontSize="16" FontWeight="Bold" Foreground="#17A2B8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Tabla de Productos Unificada -->
+        <Border Grid.Row="2" Background="White" CornerRadius="5" Padding="10">
+            <DataGrid x:Name="dgProductos" 
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      MouseDoubleClick="DgProductos_MouseDoubleClick"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F8F9FA">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="80"/>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="200"/>
+                    <DataGridTextColumn Header="Detalle" Binding="{Binding Detalle}" Width="120"/>
+                    <DataGridTextColumn Header="Referencia/IMEI" Binding="{Binding Referencia}" Width="120"/>
+                    <DataGridTextColumn Header="Costo" Binding="{Binding Costo, StringFormat='{}${0:N0}'}" Width="90"/>
+                    <DataGridTextColumn Header="Precio Venta" Binding="{Binding PrecioVenta, StringFormat='{}${0:N0}'}" Width="100"/>
+                    <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="60"/>
+                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Botones de Acción -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="✏️ Editar" 
+                    Width="120" Height="40" 
+                    Background="#FFC107" Foreground="Black" 
+                    BorderThickness="0" Cursor="Hand"
+                    Click="BtnEditar_Click"
+                    Margin="0,0,10,0"/>
+            <Button Content="🗑️ Eliminar" 
+                    Width="120" Height="40" 
+                    Background="#DC3545" Foreground="White" 
+                    BorderThickness="0" Cursor="Hand"
+                    Click="BtnEliminar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

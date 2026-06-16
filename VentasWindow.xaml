@@ -1,0 +1,189 @@
+﻿<Window x:Class="SistemaPOS.VentasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Punto de Venta - POS" 
+        Height="700" Width="1300"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Lado Izquierdo: Productos -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Barra de búsqueda -->
+            <Border Grid.Row="0" Background="#28A745" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Grid.Column="0" x:Name="txtBusqueda" 
+                             Height="40" FontSize="14" Padding="10,5"
+                             VerticalContentAlignment="Center"
+                             GotFocus="TxtBusqueda_GotFocus"
+                             LostFocus="TxtBusqueda_LostFocus"
+                             TextChanged="TxtBusqueda_TextChanged"
+                             KeyUp="TxtBusqueda_KeyUp"/>
+                    <TextBlock Text="Buscar producto por nombre o referencia..." 
+                               Foreground="Gray" VerticalAlignment="Center" 
+                               Margin="15,0,0,0" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=txtBusqueda}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <Button Grid.Column="1" Content="🔍 Buscar" 
+                            Width="100" Height="40" 
+                            Background="#17A2B8" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnBuscar_Click"
+                            Margin="10,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- Tabla de productos -->
+            <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="10">
+                <DataGrid x:Name="dgProductos" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False" 
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          MouseDoubleClick="DgProductos_MouseDoubleClick"
+                          SelectionChanged="DgProductos_SelectionChanged"
+                          RowBackground="White"
+                          AlternatingRowBackground="#F8F9FA">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ref" Binding="{Binding Referencia}" Width="80"/>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                        <DataGridTextColumn Header="Marca" Binding="{Binding Marca}" Width="100"/>
+                        <DataGridTextColumn Header="Precio" Binding="{Binding PrecioVenta, StringFormat='{}${0:N0}'}" Width="100"/>
+                        <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- Lado Derecho: Carrito -->
+        <Grid Grid.Column="1" Margin="10,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Encabezado del carrito -->
+            <Border Grid.Row="0" Background="#007ACC" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+                <TextBlock Text="🛒 Carrito de Compras" 
+                           FontSize="18" FontWeight="Bold" 
+                           Foreground="White" HorizontalAlignment="Center"/>
+            </Border>
+
+            <!-- Tabla del carrito -->
+            <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="10">
+                <DataGrid x:Name="dgCarrito" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False" 
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          RowBackground="White"
+                          AlternatingRowBackground="#F8F9FA">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Producto" Binding="{Binding ProductoNombre}" Width="*"/>
+                        <DataGridTextColumn Header="Precio" Binding="{Binding PrecioUnitario, StringFormat='{}${0:N0}'}" Width="80"/>
+                        <DataGridTextColumn Header="Cant" Binding="{Binding Cantidad}" Width="50"/>
+                        <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal, StringFormat='{}${0:N0}'}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Totales y botones -->
+            <Border Grid.Row="2" Background="White" CornerRadius="5" Padding="10" Margin="0,10,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Subtotal:" FontSize="14" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" x:Name="txtSubtotal" Text="$0" FontSize="14" FontWeight="Bold"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Descuento:" FontSize="14" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" x:Name="txtDescuento" Text="0" 
+                                 Height="25" Padding="5" 
+                                 TextAlignment="Right"
+                                 TextChanged="TxtDescuento_TextChanged"/>
+                    </Grid>
+
+                    <Border Background="#28A745" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="TOTAL:" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Grid.Column="1" x:Name="txtTotal" Text="$0" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Text="Método de Pago:" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbMetodoPago" Height="35" Margin="0,0,0,15" FontSize="14">
+                        <ComboBoxItem Content="💵 Efectivo" IsSelected="True"/>
+                        <ComboBoxItem Content="💳 Tarjeta Débito"/>
+                        <ComboBoxItem Content="💳 Tarjeta Crédito"/>
+                        <ComboBoxItem Content="📱 Transferencia Bancaria"/>
+                        <ComboBoxItem Content="💰 Nequi"/>
+                        <ComboBoxItem Content="📲 Daviplata"/>
+                        <ComboBoxItem Content="🏦 Consignación"/>
+                    </ComboBox>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Content="🗑️ Limpiar" 
+                                Height="45" Background="#6C757D" Foreground="White" 
+                                BorderThickness="0" Cursor="Hand"
+                                Click="BtnLimpiar_Click"
+                                Margin="0,0,5,0"/>
+
+                        <Button Grid.Column="1" Content="💰 VENDER" 
+                                Height="45" Background="#28A745" Foreground="White" 
+                                BorderThickness="0" Cursor="Hand"
+                                Click="BtnVender_Click"
+                                Margin="5,0,0,0"/>
+                    </Grid>
+
+                    <Button Content="↩️ Volver al Menú" 
+                            Height="40" Background="#17A2B8" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnVolver_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

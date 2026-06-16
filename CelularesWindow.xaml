@@ -1,0 +1,85 @@
+﻿<Window x:Class="SistemaPOS.CelularesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión de Celulares" 
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra Superior -->
+        <Border Grid.Row="0" Background="#E91E63" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="📱 Gestión de Celulares" 
+                           FontSize="24" FontWeight="Bold" Foreground="White" 
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="➕ Nuevo Celular" 
+                            Width="150" Height="35" 
+                            Background="#28A745" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnNuevoCelular_Click"
+                            Margin="0,0,10,0"/>
+                    <Button Content="↩️ Volver al Menú" 
+                            Width="130" Height="35" 
+                            Background="#6C757D" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"
+                            Click="BtnVolver_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Tabla de Celulares -->
+        <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="10">
+            <DataGrid x:Name="dgCelulares" 
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F8F9FA">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Marca" Binding="{Binding Marca}" Width="100"/>
+                    <DataGridTextColumn Header="Modelo" Binding="{Binding Modelo}" Width="150"/>
+                    <DataGridTextColumn Header="Almacenamiento" Binding="{Binding Almacenamiento}" Width="100"/>
+                    <DataGridTextColumn Header="Color" Binding="{Binding Color}" Width="80"/>
+                    <DataGridTextColumn Header="IMEI 1" Binding="{Binding Imei1}" Width="120"/>
+                    <DataGridTextColumn Header="IMEI 2" Binding="{Binding Imei2}" Width="120"/>
+                    <DataGridTextColumn Header="Costo" Binding="{Binding Costo, StringFormat='{}${0:N0}'}" Width="90"/>
+                    <DataGridTextColumn Header="Precio Venta" Binding="{Binding PrecioVenta, StringFormat='{}${0:N0}'}" Width="100"/>
+                    <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="60"/>
+                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Botones de Acción -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="✏️ Editar" 
+                    Width="120" Height="40" 
+                    Background="#FFC107" Foreground="Black" 
+                    BorderThickness="0" Cursor="Hand"
+                    Click="BtnEditar_Click"
+                    Margin="0,0,10,0"/>
+            <Button Content="🗑️ Eliminar" 
+                    Width="120" Height="40" 
+                    Background="#DC3545" Foreground="White" 
+                    BorderThickness="0" Cursor="Hand"
+                    Click="BtnEliminar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
